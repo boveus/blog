@@ -4,27 +4,44 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  queue: max
 
 jobs:
+  releases:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      versions: ${{ steps.check.outputs.releases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - run: node --test .github/scripts/releases.test.mjs
+      - id: check
+        run: node .github/scripts/releases.mjs
+
   build:
+    needs: releases
+    if: github.event_name != 'schedule' || needs.releases.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      # Advance this pin only after testing a new observatory release.
       - name: Check out the Aliens release
         uses: actions/checkout@v4
         with:
           repository: boveus/aliens
-          ref: eb67a298e3d966d3e12eac33100d0917afbf8287
+          ref: ${{ fromJSON(needs.releases.outputs.versions).aliens.sha }}
           path: observatory
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -43,12 +60,16 @@ jobs:
           npm test
           npm run build
       - name: Assemble the domain
+        env:
+          RELEASES: ${{ needs.releases.outputs.versions }}
         run: |
+          cmp public/CNAME dist/CNAME
           test -s dist/index.html
           test ! -e dist/aliens
           grep -q '/aliens/assets/' observatory/dist/index.html
           test -s observatory/dist/data/snapshot.json
           mv observatory/dist dist/aliens
+          printf '%s\n' "$RELEASES" > dist/site-releases.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
