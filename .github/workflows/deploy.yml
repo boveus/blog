@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,12 +17,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Advance this pin only after testing a new observatory release.
+      - name: Check out the Aliens release
+        uses: actions/checkout@v4
+        with:
+          repository: boveus/aliens
+          ref: eb67a298e3d966d3e12eac33100d0917afbf8287
+          path: observatory
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            observatory/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Build the observatory for /aliens/
+        working-directory: observatory
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Assemble the domain
+        run: |
+          test -s dist/index.html
+          test ! -e dist/aliens
+          grep -q '/aliens/assets/' observatory/dist/index.html
+          test -s observatory/dist/data/snapshot.json
+          mv observatory/dist dist/aliens
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -32,6 +56,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
