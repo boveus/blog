@@ -44,6 +44,13 @@ jobs:
           ref: ${{ fromJSON(needs.releases.outputs.versions).aliens.sha }}
           path: observatory
           persist-credentials: false
+      - name: Check out the Artbot release
+        uses: actions/checkout@v4
+        with:
+          repository: boveus/artbot
+          ref: ${{ fromJSON(needs.releases.outputs.versions).artbot.sha }}
+          path: artbot
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -51,10 +58,17 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             observatory/package-lock.json
+            artbot/package-lock.json
       - run: npm ci
       - run: npm run build
       - name: Build the observatory for /aliens/
         working-directory: observatory
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Build Artbot for /artbot/
+        working-directory: artbot
         run: |
           npm ci
           npm test
@@ -69,6 +83,13 @@ jobs:
           grep -q '/aliens/assets/' observatory/dist/index.html
           test -s observatory/dist/data/snapshot.json
           mv observatory/dist dist/aliens
+          test ! -e dist/artbot
+          mv artbot/dist dist/artbot
+          grep -q '/artbot/assets/' dist/artbot/index.html
+          test -s dist/artbot/mark.svg
+          test -s dist/artbot/service-worker.js
+          test -s dist/artbot/assets/needle-*.wasm
+          test -s dist/artbot/assets/worker-*.js
           printf '%s\n' "$RELEASES" > dist/site-releases.json
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url'
 // Each entry needs a matching checkout, build and path check in deploy.yml.
 const projects = {
   aliens: { repo: 'boveus/aliens', branch: 'master', workflow: 'pages.yml' },
+  artbot: { repo: 'boveus/artbot', branch: 'master', workflow: 'pages.yml' },
 }
 
 const sha = /^[a-f0-9]{40}$/
