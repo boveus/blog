@@ -27,6 +27,8 @@ jobs:
           sparse-checkout: .github
       - run: node --test .github/scripts/releases.test.mjs
       - id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node .github/scripts/releases.mjs
 
   build:

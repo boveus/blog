@@ -9,7 +9,7 @@ const artbot = { sha:'a'.repeat(40), run:7 }
 const both = { aliens:next, artbot }
 const empty = { total_count:0, workflow_runs:[] }
 const response = (changes = {}, repo = cfg.repo, release = next) => ({ total_count:1, workflow_runs:[{
-  repository:{full_name:repo}, head_repository:{full_name:repo}, head_branch:cfg.branch,
+  repository:{full_name:repo, private:false}, head_repository:{full_name:repo, private:false}, head_branch:cfg.branch,
   event:'workflow_dispatch', path:'.github/workflows/pages.yml', status:'completed',
   conclusion:'success', head_sha:release.sha, run_number:release.run, ...changes,
 }]})
@@ -34,6 +34,23 @@ test('bootstrap and subsequent publish select exactly the successful commit', as
   assert.deepEqual(await plan(),{changed:true,releases:both})
   assert.deepEqual(await plan(both),{changed:false,releases:both})
 })
+test('only the two GitHub API lookups receive the job token', async () => {
+  const calls = []
+  const result = await resolveReleases(async (url, options) => {
+    const {origin, pathname} = new URL(url)
+    const auth = new Headers(options.headers).get('Authorization')
+    calls.push([origin,auth])
+    if (origin === 'https://brandonsstewart.com') return Response.json(both)
+    assert.equal(options.redirect,'error')
+    return Response.json(pathname.includes('/artbot/') ? artRun() : response())
+  },'test-only')
+  assert.deepEqual(calls,[
+    ['https://brandonsstewart.com',null],
+    ['https://api.github.com','Bearer test-only'],
+    ['https://api.github.com','Bearer test-only'],
+  ])
+  assert.deepEqual(result,{changed:false,releases:both})
+})
 test('an Aliens-only deployment adds Artbot even if the Aliens run has expired', async () => {
   for (const history of [response(), empty]) {
     assert.deepEqual(await plan({aliens:next},history),{changed:true,releases:both})
@@ -57,7 +74,8 @@ test('expired or older runs never regress an existing release', async () => {
 })
 test('invalid run, ref or origin cannot choose a commit', () => {
   for (const changes of [{event:'push'},{conclusion:'failure'},{status:'in_progress'},
-    {head_branch:'work'},{head_repository:{full_name:'another/aliens'}},
+    {head_branch:'work'},{head_repository:{full_name:'another/aliens', private:false}},
+    {repository:{full_name:cfg.repo,private:true}},{head_repository:{full_name:cfg.repo,private:true}},
     {head_sha:'master'},{path:'.github/workflows/test.yml'},{run_number:0}]) {
     assert.throws(()=>chooseRelease(cfg,previous,response(changes)))
   }
