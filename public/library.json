@@ -15,6 +15,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/ants/carpenter-ants.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/ants/carpenter-ants.webp",
                   "alt": "Carpenter ants and winged alates on a surface",
                   "caption": "Carpenter Ants",
                   "species": "Camponotus sp. (Carpenter Ant)",
@@ -25,6 +26,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/ants/carpenter-ants2.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/ants/carpenter-ants2.webp",
                   "alt": "Carpenter ant workers and alates near wood",
                   "caption": "Carpenter Ants",
                   "species": "Camponotus sp. (Carpenter Ant)",
@@ -35,6 +37,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/ants/carpenter-ants3.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/ants/carpenter-ants3.webp",
                   "alt": "Winged carpenter ant alates congregating",
                   "caption": "Carpenter Ants",
                   "species": "Camponotus sp. (Carpenter Ant)",
@@ -65,6 +68,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/bees/bee.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/bees/bee.webp",
                   "alt": "Eastern carpenter bee on an orange flower",
                   "caption": "Eastern Carpenter Bee",
                   "species": "Xylocopa virginica (Eastern Carpenter Bee)",
@@ -75,6 +79,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/bees/bee_2.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/bees/bee_2.webp",
                   "alt": "Honeybee on a purple aster",
                   "caption": "Honeybee",
                   "species": "Apis mellifera (Western Honeybee)",
@@ -92,6 +97,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/beetles/longhorn-beetle.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/beetles/longhorn-beetle.webp",
                   "alt": "Longhorn beetle on a metal surface",
                   "caption": "Longhorn Beetle",
                   "species": "Cerambycidae family (Longhorn Beetle)",
@@ -109,6 +115,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/butterflies/skipper.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/butterflies/skipper.webp",
                   "alt": "Skipper butterfly nectaring on a marigold",
                   "caption": "Skipper Butterfly",
                   "species": "Hesperiidae family (Skipper)",
@@ -126,6 +133,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/flies/robber-fly.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/flies/robber-fly.webp",
                   "alt": "Robber fly perched on a metal wire",
                   "caption": "Robber Fly",
                   "species": "Asilidae family (Robber Fly)",
@@ -143,6 +151,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/joro-spiders/joro.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/joro-spiders/joro.webp",
                   "alt": "Joro spider in its golden web",
                   "caption": "Joro Spider",
                   "species": "Trichonephila clavata (Joro Spider)",
@@ -153,6 +162,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/joro-spiders/joro_2.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/joro-spiders/joro_2.webp",
                   "alt": "Joro spider close-up",
                   "caption": "Joro Spider",
                   "species": "Trichonephila clavata (Joro Spider)",
@@ -163,6 +173,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/joro-spiders/joro_3.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/joro-spiders/joro_3.webp",
                   "alt": "Joro spider on web",
                   "caption": "Joro Spider",
                   "species": "Trichonephila clavata (Joro Spider)",
@@ -173,6 +184,7 @@
                 },
                 {
                   "src": "photos/macro/bugs/joro-spiders/joro_4.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/joro-spiders/joro_4.webp",
                   "alt": "Joro spider from below",
                   "caption": "Joro Spider",
                   "species": "Trichonephila clavata (Joro Spider)",
@@ -190,6 +202,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/moths/webworm-moth.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/moths/webworm-moth.webp",
                   "alt": "Ailanthus webworm moth on a painted surface",
                   "caption": "Ailanthus Webworm Moth",
                   "species": "Atteva aurea (Ailanthus Webworm Moth)",
@@ -207,6 +220,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/orb-weavers/orb-weaver.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/orb-weavers/orb-weaver.webp",
                   "alt": "Orb weaver spider in its web",
                   "caption": "Orb Weaver",
                   "species": "Araneidae family (Orb Weaver)",
@@ -224,6 +238,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/wasps/paper-wasp.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/wasps/paper-wasp.webp",
                   "alt": "Paper wasp perched on a twig",
                   "caption": "Paper Wasp",
                   "species": "Polistes sp. (Paper Wasp)",
@@ -241,6 +256,7 @@
               "photos": [
                 {
                   "src": "photos/macro/bugs/worms/asian-jumping-worm.webp",
+                  "thumbnail": "thumbnails/photos/macro/bugs/worms/asian-jumping-worm.webp",
                   "alt": "Asian jumping worm on bare soil",
                   "caption": "Asian Jumping Worm",
                   "species": "Amynthas agrestis (Asian Jumping Worm)",
@@ -291,6 +307,7 @@
               "photos": [
                 {
                   "src": "photos/macro/animals/turtles/eastern-painted-turtle.webp",
+                  "thumbnail": "thumbnails/photos/macro/animals/turtles/eastern-painted-turtle.webp",
                   "alt": "Eastern painted turtle partially submerged in shallow water",
                   "caption": "Eastern Painted Turtle",
                   "species": "Chrysemys picta picta (Eastern Painted Turtle)",
@@ -317,6 +334,7 @@
           "photos": [
             {
               "src": "photos/macro/plants/emerging-mayapple.webp",
+              "thumbnail": "thumbnails/photos/macro/plants/emerging-mayapple.webp",
               "alt": "Mayapple emerging from forest floor leaf litter",
               "caption": "Emerging Mayapple",
               "species": "Podophyllum peltatum (Mayapple)",
@@ -327,6 +345,7 @@
             },
             {
               "src": "photos/macro/plants/immature-sweetgum-fruit.webp",
+              "thumbnail": "thumbnails/photos/macro/plants/immature-sweetgum-fruit.webp",
               "alt": "Immature green sweetgum fruit on a wooden surface",
               "caption": "Immature Sweetgum Fruit",
               "species": "Liquidambar styraciflua (Sweetgum)",
@@ -337,6 +356,7 @@
             },
             {
               "src": "photos/macro/plants/mature-sweetgum.webp",
+              "thumbnail": "thumbnails/photos/macro/plants/mature-sweetgum.webp",
               "alt": "Mature dried sweetgum fruit close-up",
               "caption": "Mature Sweetgum Fruit",
               "species": "Liquidambar styraciflua (Sweetgum)",
@@ -347,6 +367,7 @@
             },
             {
               "src": "photos/macro/plants/oak-catkins.webp",
+              "thumbnail": "thumbnails/photos/macro/plants/oak-catkins.webp",
               "alt": "Fallen oak catkins and pollen on a wooden surface",
               "caption": "Oak Catkins",
               "species": "Quercus sp. (Oak)",

@@ -1,45 +1,69 @@
 :root {
-  --text: #3a3a3a;
-  --text-light: #6b6b6b;
-  --text-heading: #1a1a1a;
-  --bg: #f5f3ee;
-  --bg-surface: #ffffff;
-  --border: #e5e5e3;
-  --accent: #455846;
-  --accent-light: #4a8b4c;
+  --text: #40443f;
+  --text-light: #646963;
+  --text-heading: #202820;
+  --bg: #faf8f3;
+  --border: #dcdcd3;
+  --accent: #b74c25;
+  --forest: #2f493c;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
 
   font-family: var(--sans);
-  font-size: 16px;
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
+h1, h2, h3 {
+  font: 400 1em/1.12 var(--serif);
+  color: var(--text-heading);
+  letter-spacing: -.04em;
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
+button, input, select {
+  font: inherit;
+  color: inherit;
 }
+
+button {
+  background: transparent;
+  border: 0;
+}
+
+button, select { cursor: pointer; }
 
 img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+[tabindex="-1"]:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
