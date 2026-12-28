@@ -266,7 +266,7 @@
   .project-copy p { max-width: none; }
 }
 
-.collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .collection-grid[aria-busy] .collection-card { background: var(--border); }
 .collection-grid[aria-busy] .collection-card::before { content: none; }
 
@@ -309,8 +309,7 @@
   .site { width: calc(100% - 64px); }
   .intro { grid-template-columns: 52% 48%; }
   .intro p { font-size: .96rem; }
-  .collection-grid { gap: 14px; }
-  .collection-card { aspect-ratio: 1.05; }
+  .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 
 @media (max-width: 700px) {
@@ -326,7 +325,7 @@
   .social-links { gap: 20px; font-size: .84rem; margin-top: 12px; }
   .section-title { gap: 10px; margin-bottom: 16px; }
   .section-title::after { margin-left: 4px; }
-  .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .collection-grid { gap: 12px; }
   .collection-card { aspect-ratio: 1.12; }
   .collection-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 2; }
   .collection-caption { padding: clamp(14px, 4vw, 22px); }

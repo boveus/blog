@@ -22,6 +22,10 @@ const details = {
     text: 'Photos taken in Georgia.',
     cover: 'photos/georgia/img_8656.webp',
   },
+  hull: {
+    text: 'A December walk along the docks and pebble beaches of Hull, Massachusetts.',
+    cover: 'photos/hull/img_9112.webp',
+  },
 }
 
 function Collections({ collections }) {
